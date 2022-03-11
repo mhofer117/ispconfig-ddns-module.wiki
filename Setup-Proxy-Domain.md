@@ -53,6 +53,8 @@ Now you should modify `update.config.local.php` and set the following options:
 - PROXY_HOST: the domain of your proxy website from step 2
 - TRUSTED_PROXY_KEY: the same key you set in the `Apache Directives` on the second line as the `X-DDNS-Proxy-Key` header
 
+If your proxy is on a different server, you also need to add the `TRUSTED_PROXY_IP` config entry.
+
 ## 4. Verify
 
 - Create an test dns record and token
