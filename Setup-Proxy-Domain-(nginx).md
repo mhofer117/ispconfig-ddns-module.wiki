@@ -19,11 +19,14 @@ Under `Nginx Directives`, add the following snipped:
 ```
 location = /ddns/update.php {
   # ddns proxy key header is only required if nginx does not trust the x-forwarded-for header already
-  proxy_set_header    X-DDNS-Proxy-Key     "";
-  proxy_set_header    X-Forwarded-For      $proxy_add_x_forwarded_for;
+  proxy_set_header X-DDNS-Proxy-Key     "";
+  proxy_set_header X-Forwarded-For      $proxy_add_x_forwarded_for;
   proxy_pass https://127.0.0.1:8080/ddns/update.php;
 }
 location /nic/ {
+  # ddns proxy key header is only required if nginx does not trust the x-forwarded-for header already
+  proxy_set_header X-DDNS-Proxy-Key     "";
+  proxy_set_header X-Forwarded-For      $proxy_add_x_forwarded_for;
   proxy_set_header X-Original-Request-URI $request_uri;
   rewrite /(.*) /ddns/update.php  break;
   proxy_pass https://127.0.0.1:8080/ddns/update.php;
